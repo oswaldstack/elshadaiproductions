@@ -1,10 +1,34 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { TEAM } from '../data/siteData';
 import './Team.css';
 
 const Team = () => {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.team-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.team-grid',
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="section team" id="team">
+    <section className="section team" id="team" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
           <span className="subtitle">Our Team</span>

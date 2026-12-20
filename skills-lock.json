@@ -28,6 +28,13 @@
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github"
     },
+    "creative-director": {
+      "commit": "9d08ec16d12f1e51eff377e7efb27adbd7926106",
+      "computedHash": "f3d3fcab7ca6a567d1250dc7ed51f009b01dd0b3e69e47e8e54500fcd6e7d67d",
+      "skillPath": "creative-director/SKILL.md",
+      "source": "smixs/creative-director-skill",
+      "sourceType": "github"
+    },
     "frontend-design": {
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",

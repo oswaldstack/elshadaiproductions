@@ -2,8 +2,21 @@ import React, { useState } from 'react';
 import { SITE_INFO } from '../data/siteData';
 import './Contact.css';
 
-const Contact = () => {
+const QUICK_BRIEFS = [
+  { label: 'Single Song', service: 'music-production', text: 'Hi, I would like a quote for producing a single worship/gospel song.' },
+  { label: 'Worship Album', service: 'music-production', text: 'Hi, we are planning a worship album and need full audio production.' },
+  { label: 'Music / Lyric Video', service: 'video-production', text: 'Hi, I want to enquire about a music video or lyric video shoot.' },
+  { label: 'Church Live Stream', service: 'live-streaming', text: 'Hi, we need multi-camera live streaming for our church service/event.' },
+];
+
+const Contact = ({ selectedService = '', onServiceChange }) => {
   const [status, setStatus] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleQuickBrief = (brief) => {
+    if (onServiceChange) onServiceChange(brief.service);
+    setMessage(brief.text);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,15 +37,17 @@ const Contact = () => {
 
       const json = await res.json();
       if (json.success) {
-        setStatus('Message sent successfully! We will get back to you soon.');
+        setStatus('Message sent successfully! We will get back to you within 24 hours.');
         e.target.reset();
+        setMessage('');
+        if (onServiceChange) onServiceChange('');
         setTimeout(() => setStatus(''), 5000);
       } else {
-        setStatus('Failed to send. Please try again or email us directly.');
+        setStatus('Failed to send. Please try again or message us on WhatsApp.');
         setTimeout(() => setStatus(''), 5000);
       }
     } catch {
-      setStatus('Something went wrong. Please try again later.');
+      setStatus('Something went wrong. Please try again or message us on WhatsApp.');
       setTimeout(() => setStatus(''), 5000);
     }
   };
@@ -80,10 +95,41 @@ const Contact = () => {
                   <p><a href={SITE_INFO.phoneHref}>{SITE_INFO.phone}</a></p>
                 </div>
               </div>
+
+              <a
+                href={SITE_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="info-item glass-card whatsapp-card"
+              >
+                <span className="icon whatsapp-icon" aria-hidden="true">
+                  <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" /></svg>
+                </span>
+                <div>
+                  <h4>WhatsApp Direct</h4>
+                  <p>Chat with our studio team now →</p>
+                </div>
+              </a>
             </div>
           </div>
 
           <div className="contact-form-wrapper glass-card">
+            <div className="quick-brief-row" aria-label="Quick project templates">
+              <span className="quick-brief-label">Quick start:</span>
+              <div className="quick-brief-chips">
+                {QUICK_BRIEFS.map((brief) => (
+                  <button
+                    key={brief.label}
+                    type="button"
+                    className="quick-brief-chip"
+                    onClick={() => handleQuickBrief(brief)}
+                  >
+                    {brief.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <form className="modern-form" onSubmit={handleSubmit}>
               <input
                 type="checkbox"
@@ -103,7 +149,13 @@ const Contact = () => {
               </div>
               <div className="form-group select-group">
                 <label htmlFor="service" className="static-label">Select Service</label>
-                <select id="service" name="service" required defaultValue="">
+                <select
+                  id="service"
+                  name="service"
+                  required
+                  value={selectedService}
+                  onChange={(e) => onServiceChange && onServiceChange(e.target.value)}
+                >
                   <option value="" disabled hidden>Choose a service...</option>
                   <option value="music-production">Music Production</option>
                   <option value="video-production">Video Production</option>
@@ -112,7 +164,15 @@ const Contact = () => {
                 </select>
               </div>
               <div className="form-group">
-                <textarea id="message" name="message" placeholder=" " rows="4" required></textarea>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder=" "
+                  rows="4"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  required
+                ></textarea>
                 <label htmlFor="message">Your Message</label>
               </div>
 
@@ -127,13 +187,17 @@ const Contact = () => {
                 )}
               </button>
 
+              <p className="form-response-note">
+                Typical response within 24 hours · Tamil &amp; English enquiries welcome
+              </p>
+
               <div
                 aria-live="polite"
                 style={{
-                  marginTop: '1rem',
+                  marginTop: '0.75rem',
                   minHeight: '1.5rem',
                   textAlign: 'center',
-                  color: status.includes('successfully') ? '#10b981' : '#ef4444',
+                  color: status.includes('successfully') ? '#15803d' : '#dc2626',
                   fontWeight: 'bold',
                 }}
               >

@@ -1,14 +1,10 @@
 .contact {
-  background: url('/images/contact-bg.webp') center/cover no-repeat;
+  background: var(--bg-secondary);
   position: relative;
 }
 
 .contact::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(16, 16, 20, 0.86);
-  z-index: 1;
+  display: none;
 }
 
 .contact .container {
@@ -58,8 +54,8 @@
   width: 48px;
   height: 48px;
   flex-shrink: 0;
-  background: rgba(212, 168, 83, 0.08);
-  border: 1px solid var(--border-strong);
+  background: rgba(29, 78, 216, 0.08);
+  border: 1px solid rgba(29, 78, 216, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,4 +159,67 @@
 select option {
   background: var(--bg-secondary);
   color: var(--text-primary);
+}
+
+.whatsapp-card {
+  border-color: rgba(21, 128, 61, 0.3);
+}
+
+.whatsapp-card:hover {
+  border-color: #15803d;
+}
+
+.whatsapp-icon {
+  background: rgba(21, 128, 61, 0.1) !important;
+  border-color: rgba(21, 128, 61, 0.3) !important;
+  color: #15803d;
+}
+
+.quick-brief-row {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quick-brief-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.quick-brief-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quick-brief-chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.quick-brief-chip:hover {
+  border-color: var(--brand-gold);
+  background: var(--brand-gold);
+  color: #ffffff;
+}
+
+.form-response-note {
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }

@@ -1,43 +1,52 @@
 import React, { useEffect, useRef } from 'react';
-import { animate } from 'animejs';
+import gsap from 'gsap';
 import './About.css';
 
 const About = () => {
-  const statsRef = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!statsRef.current) return;
 
-    const counters = statsRef.current.querySelectorAll('[data-count-target]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          counters.forEach((el) => {
-            const target = Number(el.getAttribute('data-count-target'));
-            const suffix = el.getAttribute('data-count-suffix') || '';
-            const state = { val: 0 };
-            animate(state, {
-              val: target,
-              duration: 1100,
-              ease: 'out(3)',
-              onUpdate: () => {
-                el.textContent = `${Math.round(state.val)}${suffix}`;
-              },
-            });
-          });
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
+    const ctx = gsap.context(() => {
+      gsap.from('.about-img', {
+        clipPath: 'inset(0 0 100% 0)',
+        scale: 1.05,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.about-image-wrapper',
+          start: 'top 80%',
+          once: true,
+        },
+      });
 
-    observer.observe(statsRef.current);
-    return () => observer.disconnect();
+      const counters = sectionRef.current.querySelectorAll('[data-count-target]');
+      counters.forEach((el) => {
+        const target = Number(el.getAttribute('data-count-target'));
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        const state = { val: 0 };
+        gsap.to(state, {
+          val: target,
+          duration: 1.2,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.stats-container',
+            start: 'top 85%',
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = `${Math.round(state.val)}${suffix}`;
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section className="section about" id="about">
+    <section className="section about" id="about" ref={sectionRef}>
       <div className="container">
         <div className="about-grid">
           <div className="about-content">
@@ -55,7 +64,7 @@ const About = () => {
               From studio recording sessions to full-scale video production, every project at Elshadai Productions is crafted with precision, faith, and premium quality.
             </p>
 
-            <div className="stats-container" ref={statsRef}>
+            <div className="stats-container">
               <div className="stat-card glass-card">
                 <h3 data-count-target="50" data-count-suffix="+">50+</h3>
                 <span>Projects</span>
@@ -75,8 +84,8 @@ const About = () => {
             <img
               src="/images/studio-setup.webp"
               alt="Elshadai Productions Studio Setup in Thoothukudi"
-              width="1024"
-              height="1024"
+              width="1344"
+              height="756"
               loading="lazy"
               decoding="async"
               className="about-img"

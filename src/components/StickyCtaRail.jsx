@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SITE_INFO } from '../data/siteData';
 import './StickyCtaRail.css';
 
 const StickyCtaRail = () => {
@@ -21,6 +22,15 @@ const StickyCtaRail = () => {
       <a href="#contact" className="sticky-cta-link">
         <span className="sticky-cta-dot" aria-hidden="true" />
         Get Quote
+      </a>
+      <a
+        href={SITE_INFO.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="sticky-cta-wa"
+        aria-label="Chat on WhatsApp"
+      >
+        WhatsApp
       </a>
       <button
         type="button"

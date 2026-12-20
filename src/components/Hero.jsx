@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { animate, stagger } from 'animejs';
+import gsap from 'gsap';
 import { PROJECTS } from '../data/siteData';
 import './Hero.css';
 
@@ -9,16 +9,37 @@ const Hero = () => {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!heroRef.current) return;
 
-    const targets = heroRef.current.querySelectorAll('.hero-reveal');
-    animate(targets, {
-      opacity: [0, 1],
-      translateY: [22, 0],
-      duration: 700,
-      delay: stagger(110),
-      ease: 'out(3)',
-    });
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+      tl.fromTo(
+        '.hero-video',
+        { scale: 1.08, opacity: 0.35 },
+        { scale: 1, opacity: 0.92, duration: 1.25, ease: 'power3.out' }
+      )
+        .from(
+          '.hero-reveal',
+          {
+            y: 32,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.1,
+          },
+          '-=0.95'
+        )
+        .from(
+          '.hero-reel-card',
+          {
+            x: 36,
+            opacity: 0,
+            duration: 0.8,
+          },
+          '-=0.65'
+        );
+    }, heroRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -59,7 +80,7 @@ const Hero = () => {
           </div>
         </div>
 
-        <aside className="hero-reel-card hero-reveal" aria-label="Featured studio release">
+        <aside className="hero-reel-card" aria-label="Featured studio release">
           <a href={featured.link} target="_blank" rel="noopener noreferrer" className="hero-reel-link">
             <div className="hero-reel-thumb">
               <img

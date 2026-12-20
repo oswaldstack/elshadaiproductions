@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { PROJECTS } from '../data/siteData';
 import './Projects.css';
 
@@ -7,11 +8,45 @@ const CATEGORIES = ['All', 'Music Video', 'Worship Album'];
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [activeVideo, setActiveVideo] = useState(null);
+  const gridRef = useRef(null);
 
   const filtered =
     activeFilter === 'All'
       ? PROJECTS
       : PROJECTS.filter((p) => p.type === activeFilter);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.project-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power3.out',
+      });
+
+      gsap.utils.toArray('.project-image-wrapper img').forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -6 },
+          {
+            yPercent: 6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.closest('.project-card'),
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      });
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [activeFilter]);
 
   useEffect(() => {
     if (!activeVideo) return;
@@ -46,7 +81,7 @@ const Projects = () => {
           </div>
         </div>
 
-        <div className="projects-grid">
+        <div className="projects-grid" ref={gridRef}>
           {filtered.map((project) => (
             <article key={project.videoId} className="project-card glass-card">
               <div className="project-image-wrapper">
@@ -88,6 +123,12 @@ const Projects = () => {
               </div>
             </article>
           ))}
+        </div>
+
+        <div style={{ marginTop: '2.5rem', display: 'flex', justifyContent: 'flex-start' }}>
+          <a href="#contact" className="btn btn-primary">
+            Produce a Project Like This
+          </a>
         </div>
       </div>
 

@@ -15,7 +15,7 @@
 }
 
 .faq-item.open {
-  border-color: rgba(251, 191, 36, 0.35);
+  border-color: var(--brand-gold);
 }
 
 .faq-question {

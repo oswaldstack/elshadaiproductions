@@ -38,7 +38,7 @@
 .filter-pill.active {
   background: var(--brand-gold);
   border-color: var(--brand-gold);
-  color: #08080a;
+  color: #ffffff;
 }
 
 .projects-grid {
@@ -100,8 +100,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #08080a;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.35);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 

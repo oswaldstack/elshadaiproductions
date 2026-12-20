@@ -6,6 +6,8 @@ export const SITE_INFO = {
   email: 'elshadaiproductionss@gmail.com',
   phone: '+91 8667649590',
   phoneHref: 'tel:+918667649590',
+  whatsappHref: 'https://wa.me/918667649590?text=Hi%20Elshadai%20Productions%2C%20I%20would%20like%20to%20enquire%20about%20a%20project.',
+  serviceAreas: ['Thoothukudi', 'Tirunelveli', 'Madurai', 'Chennai', 'Tamil Nadu', 'Remote Worldwide'],
   web3formsKey: 'becbd347-ba41-485a-be37-79970c4badbf',
   socials: [
     {
@@ -168,8 +170,13 @@ export const FAQS = [
       'Yes. We support weekly church services as well as large conferences, crusades, and concerts with multi-camera switching, broadcast audio mixing, and reliable stream delivery.',
   },
   {
+    question: 'Do you produce songs and videos in both Tamil and English?',
+    answer:
+      'Yes. We produce Tamil and English Christian music, worship albums, lyric videos, and church media projects tailored for congregations and online audiences.',
+  },
+  {
     question: 'How can I request a quote or book a production slot?',
     answer:
-      'Use the contact form on this page to select your service (Music Production, Video Production, or Live Streaming) or reach us directly by email at elshadaiproductionss@gmail.com or phone at +91 8667649590.',
+      'Use the contact form on this page to select your service (Music Production, Video Production, or Live Streaming), message us directly on WhatsApp, or call +91 8667649590. We respond to project enquiries within 24 hours.',
   },
 ];
