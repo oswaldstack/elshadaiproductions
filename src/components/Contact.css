@@ -1,225 +1,25 @@
-.contact {
-  background: var(--bg-secondary);
-  position: relative;
+.contact { background: var(--panel); }
+.contact-details p, .contact address { color: var(--muted); font-size: clamp(1rem,1.35vw,1.4rem); margin-block: 1.6rem; max-width: 35ch; }
+.contact address { display: grid; font-style: normal; gap: .6rem; }
+.contact address a { color: var(--light); width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.contact address a:hover { text-decoration: underline; }
+.contact-details .text-link { color: var(--accent); }
+.contact-details .text-link:hover { color: var(--light); }
+.contact fieldset { border: 0; min-width: 0; }
+.contact legend, .contact label { font-size: .93rem; font-weight: 600; }
+.templates { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 2rem; }
+.templates button { border: 1px solid #ffffff65; padding: .5rem .95rem; font-size: .87rem; min-height: 42px; border-radius: 30px; }
+.templates button:hover, .templates button[aria-pressed=true] { background: var(--paper); color: var(--ink); }
+.form-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.contact label { display: block; margin-bottom: 1.4rem; }
+.contact input:not([hidden]), .contact textarea, .contact select {
+  display: block; width: 100%; border-radius: 5px; font-size: 1rem; padding: .85rem;
+  margin-top: .5rem; background: var(--ink); color-scheme: dark; font-weight: normal;
+  border: 1px solid #ffffff61;
 }
-
-.contact::before {
-  display: none;
-}
-
-.contact .container {
-  position: relative;
-  z-index: 2;
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 3.5rem;
-  align-items: start;
-}
-
-@media (max-width: 992px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-}
-
-.contact-info h3 {
-  font-size: 1.65rem;
-  margin-bottom: 0.75rem;
-}
-
-.contact-info > p {
-  color: var(--text-secondary);
-  margin-bottom: 2rem;
-}
-
-.info-items {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.info-item {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1.25rem;
-}
-
-.info-item .icon {
-  font-size: 1.35rem;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  background: rgba(29, 78, 216, 0.08);
-  border: 1px solid rgba(29, 78, 216, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.5rem;
-}
-
-.info-item h4 {
-  margin-bottom: 0.2rem;
-  color: var(--brand-gold);
-  font-size: 0.95rem;
-}
-
-.info-item p {
-  color: var(--text-secondary);
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.info-item a:hover {
-  color: var(--text-primary);
-  text-decoration: underline;
-}
-
-.contact-form-wrapper {
-  padding: 2.5rem;
-}
-
-@media (max-width: 640px) {
-  .contact-form-wrapper {
-    padding: 1.5rem;
-  }
-}
-
-.modern-form .form-group {
-  position: relative;
-  margin-bottom: 1.75rem;
-}
-
-.modern-form input,
-.modern-form select,
-.modern-form textarea {
-  width: 100%;
-  padding: 0.95rem 0.85rem;
-  background: var(--bg-color);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.5rem;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.975rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.modern-form input:focus,
-.modern-form select:focus,
-.modern-form textarea:focus {
-  outline: var(--focus-ring);
-  outline-offset: 1px;
-  border-color: var(--brand-gold);
-}
-
-.modern-form label {
-  position: absolute;
-  top: 0.95rem;
-  left: 0.85rem;
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
-  pointer-events: none;
-  background: var(--bg-color);
-  padding: 0 0.25rem;
-}
-
-.modern-form .select-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.modern-form .static-label {
-  position: static;
-  font-size: 0.8rem;
-  color: var(--brand-gold);
-  pointer-events: none;
-  background: transparent;
-  padding-left: 0;
-  font-weight: 500;
-}
-
-.modern-form input:focus ~ label,
-.modern-form input:not(:placeholder-shown) ~ label,
-.modern-form textarea:focus ~ label,
-.modern-form textarea:not(:placeholder-shown) ~ label {
-  top: -0.6rem;
-  font-size: 0.75rem;
-  color: var(--brand-gold);
-}
-
-.w-100 {
-  width: 100%;
-}
-
-select option {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-}
-
-.whatsapp-card {
-  border-color: rgba(21, 128, 61, 0.3);
-}
-
-.whatsapp-card:hover {
-  border-color: #15803d;
-}
-
-.whatsapp-icon {
-  background: rgba(21, 128, 61, 0.1) !important;
-  border-color: rgba(21, 128, 61, 0.3) !important;
-  color: #15803d;
-}
-
-.quick-brief-row {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.quick-brief-label {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  margin-bottom: 0.6rem;
-}
-
-.quick-brief-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.quick-brief-chip {
-  padding: 0.4rem 0.85rem;
-  border-radius: 9999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-color);
-  color: var(--text-primary);
-  font-family: var(--font-heading);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.quick-brief-chip:hover {
-  border-color: var(--brand-gold);
-  background: var(--brand-gold);
-  color: #ffffff;
-}
-
-.form-response-note {
-  margin-top: 0.85rem;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
+.contact textarea { resize: vertical; }
+.contact [role=status]:not(:empty) { margin-top: 1rem; }
+@media (max-width: 560px) {
+  .form-row { display: block; }
+  .templates button { font-size: .8rem; padding-inline: .65rem; }
 }

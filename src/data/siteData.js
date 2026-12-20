@@ -32,7 +32,10 @@ export const SERVICES = [
   {
     id: 'music-production',
     title: 'Music Production',
-    summary: 'Full-cycle gospel and worship audio production from initial composition to release-ready masters.',
+    path: '/gospel-music-direction/',
+    heading: 'Gospel music direction',
+    tamil: 'கிறிஸ்தவப் பாடல்களுக்கு இசையமைப்பு',
+    summary: 'Bring a melody or a voice note. We’ll build the arrangement around your voice, record each part and prepare the final master.',
     points: [
       'Song composition & arrangement',
       'Vocal tuning & production',
@@ -43,7 +46,10 @@ export const SERVICES = [
   {
     id: 'video-production',
     title: 'Video Production',
-    summary: 'Cinematic visual storytelling tailored for worship releases, lyric videos, and church ministries.',
+    path: '/gospel-video-direction/',
+    heading: 'Gospel video direction',
+    tamil: 'கிறிஸ்தவப் பாடல் வீடியோ இயக்கம்',
+    summary: 'We plan the shoot with you, film in the studio or on location, and edit the footage to the rhythm of your song.',
     points: [
       'Music & lyric videos',
       'Short films & testimonies',
@@ -54,7 +60,10 @@ export const SERVICES = [
   {
     id: 'live-streaming',
     title: 'Live Streaming',
-    summary: 'Reliable multi-camera broadcast setups for churches, conferences, crusades, and worship nights.',
+    path: '/church-live-streaming/',
+    heading: 'Church live streaming',
+    tamil: 'ஆலய ஆராதனை நேரலை',
+    summary: 'We switch between cameras and mix the sound for online listeners while your team leads the service.',
     points: [
       'Church services',
       'Conferences & crusades',
@@ -68,28 +77,31 @@ export const PROCESS_STEPS = [
   {
     step: '01',
     title: 'Discovery & Concept',
-    description: 'We align on your song, message, visual references, and ministry or release goals before booking studio time.',
+    description: 'Send a rough demo, a few lyrics or a recording from rehearsal. We’ll listen together and plan the arrangement, the visuals and the session.',
   },
   {
     step: '02',
     title: 'Tracking & Filming',
-    description: 'Vocal and instrument tracking in our Thoothukudi studio, or on-location multi-camera filming for worship and events.',
+    description: 'Record vocals and instruments in Thoothukudi, or bring the crew to your church to capture the performance from several angles.',
   },
   {
     step: '03',
     title: 'Post-Production',
-    description: 'Precision vocal editing, mixing, mastering, and cinematic color grading so audio and visuals feel cohesive.',
+    description: 'We edit vocals, balance the instruments and master the track. For video, we cut to the music and match the colour across shots.',
   },
   {
     step: '04',
     title: 'Release-Ready Delivery',
-    description: 'Broadcast-safe masters formatted for YouTube, streaming platforms, and church projection systems.',
+    description: 'You receive the finished audio and video in the formats you need for YouTube, streaming platforms or your church screens.',
   },
 ];
 
 export const PROJECTS = [
   {
     title: 'UNGA ANBU',
+    path: '/work/unga-anbu/',
+    recordedTitle: 'உங்க அன்பு',
+    uploadDate: '2026-04-05',
     type: 'Music Video',
     videoId: 'AFh7u-f-60U',
     link: 'https://youtu.be/AFh7u-f-60U',
@@ -116,13 +128,15 @@ export const PROJECTS = [
 
 export const TEAM = [
   {
+    id: 'john-praison',
     name: 'John Praison',
-    role: 'Music Director',
+    role: 'Founder & Music Director',
     image: '/images/team/john praison.jpeg',
     width: 1024,
     height: 1024,
   },
   {
+    id: 'abhishek',
     name: 'Abhishek',
     role: 'Music Producer',
     image: '/images/team/Abhishek DuraiRaj.jpeg',
@@ -130,6 +144,7 @@ export const TEAM = [
     height: 850,
   },
   {
+    id: 'arathana',
     name: 'Arathana',
     role: 'Keyboard Programmer',
     image: '/images/team/Aarathana Magdalene.jpeg',
@@ -137,6 +152,7 @@ export const TEAM = [
     height: 1015,
   },
   {
+    id: 'manmohan-j',
     name: 'Manmohan J',
     role: 'Sound Engineer',
     image: '/images/team/Manmohan J.jpeg',
@@ -144,8 +160,11 @@ export const TEAM = [
     height: 832,
   },
   {
+    id: 'john-allson',
     name: 'John Allson',
     role: 'Technology Advisor',
+    portfolio: 'https://johnallson.onrender.com/',
+    startup: { name: 'OswaldStack', url: 'https://oswaldstack.com/' },
     image: '/images/team/john allson.jpeg',
     width: 1024,
     height: 888,
@@ -154,6 +173,14 @@ export const TEAM = [
 ];
 
 export const FAQS = [
+  {
+    question: 'Who directs the music at Elshadai Productions?',
+    answer: 'John Praison is the founder and music director. For Subha Jean’s Tamil gospel song Unga Anbu, he produced the music, played keys and arranged the track. Elshadai Productions filmed the video.',
+  },
+  {
+    question: 'Can I book a gospel music video if my song is already recorded?',
+    answer: 'Yes. Send the final track, lyrics, preferred location and release date. We can plan a performance shoot, a story based on the lyrics or a lyric video using the existing recording.',
+  },
   {
     question: 'What services does Elshadai Productions offer?',
     answer:

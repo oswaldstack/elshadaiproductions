@@ -1,10 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+import { useLayoutEffect, useState } from 'react';
+import { SERVICES } from './data/siteData';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import { SectionProgress, ChromaRail } from './components/ChromaRail';
 import Services from './components/Services';
 import Process from './components/Process';
 import Projects from './components/Projects';
@@ -13,58 +10,40 @@ import Team from './components/Team';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import StickyCtaRail from './components/StickyCtaRail';
+import Player from './components/Player';
 
-gsap.registerPlugin(ScrollTrigger);
-
-function App() {
+export default function App() {
   const [selectedService, setSelectedService] = useState('');
+  const [video, setVideo] = useState(null);
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tick = (time) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
+  // The browser may resolve a deep link before React mounts its target.
+  useLayoutEffect(() => {
+    const service = new URLSearchParams(window.location.search).get('service');
+    if (SERVICES.some(item => item.id === service)) {
+      const frame = requestAnimationFrame(() => setSelectedService(service));
+      document.getElementById('contact').scrollIntoView({ behavior: 'instant' });
+      return () => cancelAnimationFrame(frame);
+    }
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        Skip to main content
-      </a>
-      <SectionProgress />
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar />
       <main id="main-content">
-        <Hero />
-        <ChromaRail />
+        <Hero onPlay={setVideo} />
+        <Projects onPlay={setVideo} />
         <Services onSelectService={setSelectedService} />
         <Process />
-        <Projects />
         <About />
         <Team />
         <FAQ />
         <Contact selectedService={selectedService} onServiceChange={setSelectedService} />
       </main>
       <Footer />
-      <StickyCtaRail />
+      {video && <Player video={video} onChange={setVideo} />}
     </>
   );
 }
-
-export default App;

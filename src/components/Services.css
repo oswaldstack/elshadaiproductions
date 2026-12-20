@@ -1,111 +1,21 @@
-.services {
-  background: var(--bg-color);
-  position: relative;
-}
-
-.services::before {
-  display: none;
-}
-
-.services .container {
-  position: relative;
-  z-index: 2;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  position: relative;
-  z-index: 2;
-}
-
-.service-card {
-  padding: 2.25rem 2rem;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-}
-
-.service-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: var(--chroma-rail);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover::before {
-  transform: scaleX(1);
-}
-
-.service-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-}
-
-.service-icon {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.5rem;
-  background: rgba(29, 78, 216, 0.08);
-  border: 1px solid rgba(29, 78, 216, 0.25);
-}
-
-.service-index {
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: rgba(17, 17, 19, 0.18);
-}
-
-.service-card h3 {
-  font-size: 1.45rem;
-  margin-bottom: 0.65rem;
-}
-
-.service-summary {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-bottom: 1.25rem;
-}
-
-.service-card ul {
-  list-style: none;
-  margin-bottom: 2rem;
-  flex-grow: 1;
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 1rem;
-}
-
-.service-card ul li {
-  margin-bottom: 0.55rem;
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.95rem;
-}
-
-.service-card ul li::before {
-  content: '—';
-  color: var(--brand-gold);
-  font-size: 0.85rem;
-}
-
-.btn-sm {
-  padding: 0.55rem 1.25rem;
-  font-size: 0.9rem;
-  align-self: flex-start;
+.services-grid, .faq-grid, .contact-grid { display: grid; grid-template-columns: 40% 54%; justify-content: space-between; }
+.services article, .faq-item { border-top: 1px solid var(--line); }
+.services article:last-child, .faq-item:last-child { border-bottom: 1px solid var(--line); }
+.services h3 a, .faq-question { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding: 1.6rem 0; letter-spacing: inherit; }
+.services h3 a { font-size: clamp(1.45rem,2.7vw,3.2rem); }
+.services h3 a { padding-bottom: .5rem; }
+.services h3 a:hover, .services summary:hover { color: #a13608; }
+.services .ta-guide { color: #8d340e; font-size: .97rem; display: inline-block; line-height: 1.65; padding-block: .3rem; }
+.services .ta-guide:hover { text-decoration: underline; }
+.services summary { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0 1rem; font-weight: 600; }
+.services details[open] summary { color: var(--muted); }
+.services p + p { margin-top: 1rem; max-width: 34ch; }
+.services p, .faq p { max-width: 48ch; line-height: 1.6; font-size: clamp(1rem,1.3vw,1.3rem); color: var(--muted); }
+.services h2 + p { margin-top: 1.5rem; max-width: 31ch; }
+.services ul { margin-block: 1.5rem; display: grid; gap: .5rem; }
+.services li::before { content: "—"; margin-right: .75rem; color: #ab3a0a; }
+.services .pill { margin-bottom: 2rem; background: var(--ink); color: var(--light); }
+.services .pill:hover { background: var(--accent); color: var(--ink); }
+@media (max-width: 820px) {
+  .services-grid, .faq-grid, .contact-grid { grid-template-columns: 100%; gap: 2rem; }
 }

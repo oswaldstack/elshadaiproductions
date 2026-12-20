@@ -1,118 +1,42 @@
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  padding: 1.5rem 0;
-  transition: all 0.4s ease;
-  border-bottom: 1px solid transparent;
+  z-index: 10;
+  inset: 0 0 auto;
+  color: #fff;
+  background: linear-gradient(#0a05058a,transparent);
+  transition: background-color .3s;
 }
-
-.navbar.scanned {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--glass-border);
+.navbar.solid, .navbar.expanded { background-color: #0d0c0bf7; }
+.nav-row { display: flex; align-items: center; justify-content: space-between; min-height: clamp(86px, 11svh, 112px); transition: min-height .3s; }
+.solid .nav-row { min-height: var(--nav-height); }
+.brand { display: inline-flex; gap: .65rem; align-items: center; text-transform: uppercase; color: #fff; font-size: 1.4rem; font-weight: 900; letter-spacing: -.045em; line-height: 1; }
+.brand small { display: block; font-weight: 600; letter-spacing: .255em; font-size: .425em; margin-top: .3em; }
+.navbar nav { display: flex; gap: clamp(1.35rem, 2.7vw, 3.25rem); align-items: center; }
+.navbar nav a { display: inline-flex; align-items: center; position: relative; min-height: 44px; font-size: .93rem; font-weight: 500; transition: color .2s; }
+.navbar nav a:hover { color: var(--accent); }
+.navbar [aria-current]::before { content: ""; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; position: absolute; left: -13px; }
+.book { white-space: nowrap; order: 3; color: #fff; background: #100a071c; border: 1px solid #ffffffa6; font-size: .9rem; padding: .65rem 1.3rem; }
+.book:hover { color: var(--ink); }
+.menu-toggle { display: none; }
+@media (max-width: 960px) {
+  .nav-row { min-height: var(--nav-height); gap: 1rem; }
+  .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; }
+  .book { order: initial; margin-left: auto; font-size: .83rem; min-height: 42px; padding: .5rem 1rem; gap: .45rem; }
+  .navbar nav { display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--ink); padding: 1rem var(--gutter) 1.75rem; max-height: calc(100dvh - var(--nav-height)); overflow: auto; }
+  .expanded nav { display: block; }
+  .navbar nav a { display: flex; padding-block: .65rem; font-size: 1.4rem; border-top: 1px solid var(--line); }
 }
-
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+@media (max-width: 560px) {
+  .nav-row { gap: .55rem; }
+  .brand { font-size: 1.08rem; gap: .42rem; }
+  .brand img { width: 33px; height: 33px; }
+  .book { font-size: .77rem; padding: .5rem .8rem; min-height: 40px; }
 }
+@media(max-width: 360px) { .book .arrow { display: none; } .book { padding: .5rem .6rem; } }
 
-.logo {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.logo-main {
-  font-family: var(--font-heading);
-  font-size: 1.8rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-}
-
-.company-type {
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-.nav-menu a {
-  font-weight: 500;
-  font-size: 0.95rem;
-  position: relative;
-  transition: color 0.3s;
-}
-
-.nav-menu a:not(.btn)::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: var(--brand-gold);
-  transition: width 0.3s ease;
-}
-
-.nav-menu a:hover:not(.btn)::after {
-  width: 100%;
-}
-
-.nav-menu a:hover:not(.btn) {
-  color: var(--brand-gold);
-}
-
-.nav-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-  z-index: 1001;
-  background: transparent;
-  border: none;
-  padding: 0.5rem;
-}
-
-.nav-toggle span {
-  display: block;
-  width: 25px;
-  height: 2px;
-  background: var(--text-primary);
-  transition: 0.3s ease;
-}
-
-@media (max-width: 768px) {
-  .nav-toggle {
-    display: flex;
-  }
-  
-  .nav-menu {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    visibility: hidden;
-    width: 260px;
-    height: 100vh;
-    background: var(--bg-secondary);
-    flex-direction: column;
-    justify-content: center;
-    transition: right 0.35s ease, visibility 0.35s ease;
-    border-left: 1px solid var(--glass-border);
-    box-shadow: -10px 0 30px rgba(0,0,0,0.6);
-  }
-
-  .nav-menu.active {
-    right: 0;
-    visibility: visible;
-  }
+@media (max-width: 350px) {
+  .nav-row { gap: .3rem; }
+  .brand { font-size: .95rem; gap: .3rem; }
+  .brand img { width: 28px; }
+  .book { font-size: .72rem; }
 }

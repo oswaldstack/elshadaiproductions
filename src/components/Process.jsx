@@ -1,124 +1,51 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef, useState } from 'react';
 import { PROCESS_STEPS } from '../data/siteData';
 import './Process.css';
 
-const STAGE_IMAGES = [
-  '/images/hero-studio.webp',
-  '/images/services-bg.webp',
-  '/images/studio-setup.webp',
-  '/images/contact-bg.webp',
-];
+const photos = ['hero-studio', 'crew/gimbal', 'studio-setup', 'contact-bg'];
 
-const Process = () => {
-  const sectionRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [scrollPct, setScrollPct] = useState(0);
+export default function Process() {
+  const timeline = useRef(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isDesktop = window.matchMedia('(min-width: 960px)').matches;
-    if (prefersReduced || !isDesktop) return;
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: '.process-scrolly-wrapper',
-        start: 'top top+=80',
-        end: '+=2000',
-        pin: true,
-        scrub: 0.5,
-        onUpdate: (self) => {
-          const p = self.progress;
-          setScrollPct(Math.round(p * 100));
-          const idx = Math.min(
-            PROCESS_STEPS.length - 1,
-            Math.floor(p * PROCESS_STEPS.length)
-          );
-          setActiveIndex(idx);
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    const steps = [...timeline.current.children];
+    const update = () => {
+      const line = window.innerHeight * (window.innerWidth <= 760 ? .62 : .5);
+      const last = steps.findLastIndex(step => step.getBoundingClientRect().top <= line);
+      setActive(Math.max(0, last));
+    };
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => {
+      window.removeEventListener('resize', update);
+      window.removeEventListener('scroll', update);
+    };
   }, []);
 
-  const currentStep = PROCESS_STEPS[activeIndex];
-
-  return (
-    <section className="section process" id="process" ref={sectionRef}>
-      <div className="container">
-        <div className="process-scrolly-wrapper">
-          <div className="section-header">
-            <h2>How We <span className="text-gradient-gold">Work</span></h2>
-            <p>A clear, collaborative workflow from first demo to final release</p>
-          </div>
-
-          <div className="process-progress-bar" aria-hidden="true">
-            <div className="process-progress-fill" style={{ width: `${scrollPct}%` }} />
-          </div>
-
-          <div className="process-scrolly-grid">
-            <ol className="process-chapters">
-              {PROCESS_STEPS.map((item, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <li
-                    key={item.step}
-                    className={`process-chapter ${isActive ? 'active' : ''}`}
-                  >
-                    <button
-                      type="button"
-                      className="process-chapter-btn"
-                      onClick={() => setActiveIndex(idx)}
-                      aria-current={isActive ? 'step' : undefined}
-                    >
-                      <span className="process-step-num">{item.step}</span>
-                      <span className="process-step-body">
-                        <strong>{item.title}</strong>
-                        <span>{item.description}</span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-
-            <div className="process-visual-stage" aria-live="polite">
-              <div className="process-visual-frame">
-                <div className="process-visual-media">
-                  {STAGE_IMAGES.map((src, idx) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={`${PROCESS_STEPS[idx].title} — Elshadai Productions`}
-                      width="1344"
-                      height="756"
-                      loading="lazy"
-                      decoding="async"
-                      className={`process-stage-img ${idx === activeIndex ? 'visible' : ''}`}
-                    />
-                  ))}
-                </div>
-                <div className="process-stage-caption">
-                  <div className="process-stage-caption-top">
-                    <span className="process-stage-badge">
-                      Stage {currentStep.step} / 0{PROCESS_STEPS.length}
-                    </span>
-                  </div>
-                  <h3>{currentStep.title}</h3>
-                  <p>{currentStep.description}</p>
-                  <a href="#contact" className="btn btn-primary btn-sm">
-                    Start Your Project
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+  return <section className="section process" id="process">
+    <div className="container process-grid">
+      <div className="stage">
+        <h2>From demo <br/>to release</h2>
+        <div className="stage-photo" aria-hidden="true">
+          {photos.map((photo,i) => <img key={photo} alt="" width="1344" height="756"
+            src={'/images/' + photo + '.webp'} loading="lazy" className={active === i ? 'current' : ''}/>)}
+        </div>
+        <div className="timeline" aria-label="Jump to a production step">
+          {PROCESS_STEPS.map(({ step, title }, i) =>
+            <a href={'#step-' + step} key={step} aria-label={title}
+              aria-current={active === i ? 'step' : undefined}>{step}</a>)}
         </div>
       </div>
-    </section>
-  );
-};
-
-export default Process;
+      <ol className="steps" ref={timeline}>
+        {PROCESS_STEPS.map(({ step, title, description }, i) =>
+          <li key={step} id={'step-' + step} className={active === i ? 'current' : ''}>
+            <span>{step}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>)}
+      </ol>
+    </div>
+  </section>;
+}

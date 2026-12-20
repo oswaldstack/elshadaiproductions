@@ -1,38 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://elshadaiproductions.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://elshadaiproductions.com/og-image.jpg</image:loc>
-      <image:title>Elshadai Productions - Christian Music &amp; Video Production Studio</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://elshadaiproductions.com/images/studio-setup.webp</image:loc>
-      <image:title>Elshadai Productions Studio Setup in Thoothukudi</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://elshadaiproductions.com/images/team/john%20praison.jpeg</image:loc>
-      <image:title>John Praison - Music Director at Elshadai Productions</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://elshadaiproductions.com/images/team/Abhishek%20DuraiRaj.jpeg</image:loc>
-      <image:title>Abhishek DuraiRaj - Music Producer at Elshadai Productions</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://elshadaiproductions.com/images/team/Aarathana%20Magdalene.jpeg</image:loc>
-      <image:title>Arathana Magdalene - Keyboard Programmer at Elshadai Productions</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://elshadaiproductions.com/images/team/Manmohan%20J.jpeg</image:loc>
-      <image:title>Manmohan J - Sound Engineer at Elshadai Productions</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://elshadaiproductions.com/images/team/john%20allson.jpeg</image:loc>
-      <image:title>John Allson - Technology Advisor at Elshadai Productions</image:title>
-    </image:image>
+    <image:image><image:loc>https://elshadaiproductions.com/images/crew/founder.webp</image:loc></image:image>
+    <image:image><image:loc>https://elshadaiproductions.com/images/crew/wide-shot.webp</image:loc></image:image>
+    <image:image><image:loc>https://elshadaiproductions.com/images/crew/gimbal.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://elshadaiproductions.com/gospel-music-direction/</loc></url>
+  <url>
+    <loc>https://elshadaiproductions.com/gospel-video-direction/</loc>
+    <image:image><image:loc>https://elshadaiproductions.com/images/crew/on-location.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://elshadaiproductions.com/church-live-streaming/</loc></url>
+  <url><loc>https://elshadaiproductions.com/ta/gospel-music-direction/</loc></url>
+  <url><loc>https://elshadaiproductions.com/ta/gospel-video-direction/</loc></url>
+  <url><loc>https://elshadaiproductions.com/ta/church-live-streaming/</loc></url>
+  <url>
+    <loc>https://elshadaiproductions.com/work/unga-anbu/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/AFh7u-f-60U/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Unga Anbu | உங்க அன்பு | Subha Jean</video:title>
+      <video:description>Tamil Christian song by Subha Jean. Music production, keys and arrangement by John Praison. Video production by Elshadai Productions.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/AFh7u-f-60U</video:player_loc>
+      <video:publication_date>2026-04-05</video:publication_date>
+    </video:video>
   </url>
 </urlset>

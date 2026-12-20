@@ -1,64 +1,66 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { Arrow, Brand, Close } from './Icons';
 import './Navbar.css';
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const links = [
+  ['home', 'Home'], ['projects', 'Our work'], ['services', 'Services'],
+  ['process', 'Process'], ['about', 'About'], ['faq', 'FAQ'],
+];
+
+export default function Navbar() {
+  const [active, setActive] = useState('home');
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const header = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const sections = [...links, ['contact']].map(([id]) => document.getElementById(id));
+    const update = () => {
+      header.current.classList.toggle('solid', window.scrollY > 40);
+      const current = sections.filter(section => section.getBoundingClientRect().top <= 120).at(-1);
+      setActive(current?.id || 'home');
     };
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('keydown', handleKeyDown);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = event => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggle.current.focus();
+      } else if (!header.current.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('keydown', dismiss);
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('keydown', dismiss);
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
+  }, [open]);
+
   return (
-    <header className={`navbar ${scrolled ? 'glass scanned' : ''}`}>
-      <div className="container nav-container">
-        <a href="#home" className="logo">
-          <div className="logo-main">Elshadai<span className="text-gradient-gold">Productions</span></div>
-          <div className="company-type">Gospel Music & Visual Label</div>
-        </a>
-
-        <button
-          type="button"
-          className={`nav-toggle ${mobileMenuOpen ? 'open' : ''}`}
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="primary-navigation"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+    <header className={'navbar' + (open ? ' expanded' : '')} ref={header}
+      onClick={event => { if (event.target.closest('a')) setOpen(false); }}>
+      <div className="container nav-row">
+        <Brand />
+        <a href="#contact" className="pill book">Start a project <Arrow direction="out" /></a>
+        <button className="menu-toggle" ref={toggle} aria-controls="navigation" aria-expanded={open}
+          aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
+          {open ? <Close /> : <svg width="25" height="22" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M0 6h25M0 15h25"/></svg>}
         </button>
-
-        <nav
-          id="primary-navigation"
-          aria-label="Primary navigation"
-          className={`nav-menu ${mobileMenuOpen ? 'active' : ''}`}
-        >
-          <a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
-          <a href="#projects" onClick={() => setMobileMenuOpen(false)}>Music</a>
-          <a href="#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
-          <a href="#process" onClick={() => setMobileMenuOpen(false)}>Process</a>
-          <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
-          <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
-          <a href="#contact" className="btn btn-outline" onClick={() => setMobileMenuOpen(false)}>Contact</a>
+        <nav id="navigation" aria-label="Main">
+          {links.map(([id,label]) => <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
         </nav>
       </div>
     </header>
   );
-};
-
-export default Navbar;
+}
