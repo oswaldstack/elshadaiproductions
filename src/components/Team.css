@@ -3,19 +3,18 @@
 }
 
 .subtitle {
-  color: var(--brand-teal);
+  color: var(--brand-gold);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
   font-weight: 600;
   display: block;
-  margin-bottom: 0.5rem;
 }
 
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .team-card {
@@ -23,7 +22,6 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.4s ease;
 }
 
 .team-image {
@@ -31,50 +29,50 @@
   aspect-ratio: 1/1;
   overflow: hidden;
   position: relative;
+  background: var(--bg-secondary);
 }
 
 .team-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
-  filter: grayscale(30%);
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: grayscale(20%);
 }
 
 .team-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to top, rgba(3,7,18,0.9), transparent);
-  opacity: 0;
+  inset: 0;
+  background: rgba(8, 8, 10, 0.28);
+  opacity: 0.5;
   transition: opacity 0.3s ease;
 }
 
 .team-card:hover .team-overlay {
-  opacity: 1;
+  opacity: 0.25;
 }
 
 .team-card:hover img {
-  transform: scale(1.1);
+  transform: scale(1.04);
   filter: grayscale(0%);
 }
 
 .team-info {
-  padding: 1.5rem;
-  text-align: center;
+  padding: 1.25rem;
+  text-align: left;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .team-info h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   margin-bottom: 0.25rem;
   color: var(--text-primary);
 }
 
 .team-info p {
   color: var(--brand-gold);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .team-member-link {

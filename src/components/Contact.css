@@ -1,23 +1,38 @@
 .contact {
-  background: var(--bg-secondary);
+  background: url('/images/contact-bg.webp') center/cover no-repeat;
   position: relative;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 16, 20, 0.86);
+  z-index: 1;
+}
+
+.contact .container {
+  position: relative;
+  z-index: 2;
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3.5rem;
+  align-items: start;
 }
 
 @media (max-width: 992px) {
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 }
 
 .contact-info h3 {
-  font-size: 1.75rem;
-  margin-bottom: 1rem;
+  font-size: 1.65rem;
+  margin-bottom: 0.75rem;
 }
 
 .contact-info > p {
@@ -28,99 +43,115 @@
 .info-items {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .info-item {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: 1.25rem;
+  padding: 1.25rem;
 }
 
 .info-item .icon {
-  font-size: 2rem;
-  width: 60px;
-  height: 60px;
-  background: rgba(255,255,255,0.05);
+  font-size: 1.35rem;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid var(--border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 0.5rem;
 }
 
 .info-item h4 {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
   color: var(--brand-gold);
+  font-size: 0.95rem;
 }
 
 .info-item p {
   color: var(--text-secondary);
   margin: 0;
+  font-size: 0.95rem;
+}
+
+.info-item a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
 }
 
 .contact-form-wrapper {
-  padding: 3rem;
+  padding: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .contact-form-wrapper {
+    padding: 1.5rem;
+  }
 }
 
 .modern-form .form-group {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .modern-form input,
 .modern-form select,
 .modern-form textarea {
   width: 100%;
-  padding: 1rem 0.5rem;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid var(--glass-border);
+  padding: 0.95rem 0.85rem;
+  background: var(--bg-color);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 1rem;
-  transition: all 0.3s ease;
+  font-size: 0.975rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .modern-form input:focus,
 .modern-form select:focus,
 .modern-form textarea:focus {
-  outline: none;
-  border-bottom-color: var(--brand-gold);
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--brand-gold);
 }
 
 .modern-form label {
   position: absolute;
-  top: 1rem;
-  left: 0.5rem;
+  top: 0.95rem;
+  left: 0.85rem;
   color: var(--text-secondary);
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   pointer-events: none;
+  background: var(--bg-color);
+  padding: 0 0.25rem;
 }
 
-
-/* Static label for select field */
 .modern-form .select-group {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
 .modern-form .static-label {
   position: static;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--brand-gold);
   pointer-events: none;
-  padding-left: 0.5rem;
+  background: transparent;
+  padding-left: 0;
+  font-weight: 500;
 }
 
 .modern-form input:focus ~ label,
 .modern-form input:not(:placeholder-shown) ~ label,
-.modern-form select:focus ~ label,
-.modern-form select:valid ~ label,
 .modern-form textarea:focus ~ label,
 .modern-form textarea:not(:placeholder-shown) ~ label {
-  top: -0.5rem;
+  top: -0.6rem;
   font-size: 0.75rem;
   color: var(--brand-gold);
 }

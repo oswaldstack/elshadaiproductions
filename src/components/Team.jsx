@@ -1,36 +1,8 @@
 import React from 'react';
+import { TEAM } from '../data/siteData';
 import './Team.css';
 
 const Team = () => {
-  const team = [
-    {
-      name: "John Praison",
-      role: "Music Director",
-      image: "/images/team/john praison.jpeg"
-    },
-    {
-      name: "Abhishek",
-      role: "Music Producer",
-      image: "/images/team/Abhishek DuraiRaj.jpeg"
-    },
-    {
-      name: "Arathana",
-      role: "Keyboard Programmer",
-      image: "/images/team/Aarathana Magdalene.jpeg"
-    },
-    {
-      name: "Manmohan J",
-      role: "Sound Engineer",
-      image: "/images/team/Manmohan J.jpeg"
-    },
-    {
-      name: "John Allson",
-      role: "Technology Advisor",
-      image: "/images/team/john allson.jpeg",
-      link: "https://www.linkedin.com/in/johnallson/"
-    }
-  ];
-
   return (
     <section className="section team" id="team">
       <div className="container">
@@ -41,11 +13,18 @@ const Team = () => {
         </div>
 
         <div className="team-grid">
-          {team.map((member, index) => {
+          {TEAM.map((member) => {
             const content = (
               <div className="team-card glass-card">
                 <div className="team-image">
-                  <img src={member.image} alt={member.name} loading="lazy" />
+                  <img
+                    src={member.image}
+                    alt={`${member.name}, ${member.role} at Elshadai Productions`}
+                    width={member.width}
+                    height={member.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="team-overlay"></div>
                 </div>
                 <div className="team-info">
@@ -57,13 +36,20 @@ const Team = () => {
 
             if (member.link) {
               return (
-                <a href={member.link} target="_blank" rel="noopener noreferrer" key={index} className="team-member-link">
+                <a
+                  href={member.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={member.name}
+                  className="team-member-link"
+                  aria-label={`${member.name} - ${member.role} (opens LinkedIn profile)`}
+                >
                   {content}
                 </a>
               );
             }
 
-            return <div key={index}>{content}</div>;
+            return <div key={member.name}>{content}</div>;
           })}
         </div>
       </div>

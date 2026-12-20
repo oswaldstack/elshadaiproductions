@@ -1,65 +1,130 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { PROJECTS } from '../data/siteData';
 import './Projects.css';
 
+const CATEGORIES = ['All', 'Music Video', 'Worship Album'];
+
 const Projects = () => {
-  const projects = [
-    {
-      title: "UNGA ANBU",
-      type: "Music Video",
-      videoId: "AFh7u-f-60U",
-      link: "https://youtu.be/AFh7u-f-60U"
-    },
-    {
-      title: "Kaividavillai",
-      type: "Music Video",
-      videoId: "qd1f-aLshkg",
-      link: "https://youtu.be/qd1f-aLshkg"
-    },
-    {
-      title: "Thavithin Kumaraane",
-      type: "Worship Album",
-      videoId: "fS7085suBII",
-      link: "https://youtu.be/fS7085suBII"
-    },
-    {
-      title: "VARDHILUDHURU",
-      type: "Worship Album",
-      videoId: "oNWmj0-UiSo",
-      link: "https://youtu.be/oNWmj0-UiSo"
-    }
-  ];
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [activeVideo, setActiveVideo] = useState(null);
+
+  const filtered =
+    activeFilter === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.type === activeFilter);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideo]);
 
   return (
     <section className="section projects" id="projects">
       <div className="container">
-        <div className="section-header">
-          <h2>Featured <span className="text-gradient-gold">Projects</span></h2>
-          <p>Our latest works in music and video production</p>
+        <div className="projects-header-row">
+          <div className="section-header" style={{ marginBottom: 0 }}>
+            <h2>Featured <span className="text-gradient-gold">Projects</span></h2>
+            <p>Our latest works in music and video production</p>
+          </div>
+
+          <div className="project-filters" role="group" aria-label="Filter projects by category">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`filter-pill ${activeFilter === cat ? 'active' : ''}`}
+                aria-pressed={activeFilter === cat}
+                onClick={() => setActiveFilter(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div key={index} className="project-card glass-card">
+          {filtered.map((project) => (
+            <article key={project.videoId} className="project-card glass-card">
               <div className="project-image-wrapper">
-                <img 
-                  src={`https://img.youtube.com/vi/${project.videoId}/maxresdefault.jpg`} 
-                  alt={project.title} 
+                <img
+                  src={`https://img.youtube.com/vi/${project.videoId}/maxresdefault.jpg`}
+                  alt={`${project.title} - ${project.type} by Elshadai Productions`}
+                  width="1280"
+                  height="720"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="project-overlay">
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="play-btn">
-                    ▶
-                  </a>
+                  <button
+                    type="button"
+                    className="play-btn"
+                    onClick={() => setActiveVideo(project)}
+                    aria-label={`Play ${project.title} (${project.type})`}
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.14v14l11-7-11-7Z" />
+                    </svg>
+                  </button>
                 </div>
               </div>
               <div className="project-info">
-                <h3>{project.title}</h3>
-                <span className="project-type">{project.type}</span>
+                <div>
+                  <h3>{project.title}</h3>
+                  <span className="project-type">{project.type}</span>
+                </div>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-ext-link"
+                  aria-label={`Open ${project.title} on YouTube`}
+                >
+                  YouTube ↗
+                </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
+
+      {activeVideo && (
+        <div
+          className="video-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideo.title}
+          onClick={() => setActiveVideo(null)}
+        >
+          <div className="video-modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="video-modal-header">
+              <div>
+                <strong>{activeVideo.title}</strong>
+                <span>{activeVideo.type}</span>
+              </div>
+              <button
+                type="button"
+                className="video-modal-close"
+                onClick={() => setActiveVideo(null)}
+                aria-label="Close video player"
+              >
+                ×
+              </button>
+            </div>
+            <div className="video-modal-frame">
+              <iframe
+                src={`https://www.youtube.com/embed/${activeVideo.videoId}?autoplay=1`}
+                title={activeVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

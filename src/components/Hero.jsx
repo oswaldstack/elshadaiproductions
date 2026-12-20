@@ -1,32 +1,56 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { animate, stagger } from 'animejs';
+import { PROJECTS } from '../data/siteData';
 import './Hero.css';
 
 const Hero = () => {
+  const heroRef = useRef(null);
+  const featured = PROJECTS[0];
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!heroRef.current) return;
+
+    const targets = heroRef.current.querySelectorAll('.hero-reveal');
+    animate(targets, {
+      opacity: [0, 1],
+      translateY: [22, 0],
+      duration: 700,
+      delay: stagger(110),
+      ease: 'out(3)',
+    });
+  }, []);
+
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" ref={heroRef}>
       <div className="hero-video-wrapper">
-        <img src="/background.png" alt="Hero Background" className="hero-video" />
+        <img
+          src="/images/hero-studio.webp"
+          alt=""
+          width="1344"
+          height="756"
+          fetchPriority="high"
+          decoding="async"
+          className="hero-video"
+        />
         <div className="hero-overlay"></div>
-        <div className="hero-orb orb-1"></div>
-        <div className="hero-orb orb-2"></div>
-      </div>
-      
-      <div className="rec-indicator">
-        <span className="rec-dot"></span> REC
       </div>
 
-      <div className="container">
+      <div className="container hero-grid">
         <div className="hero-content">
-          <h1 className="animate-fade-in stagger-1">
-            Where <span className="text-gradient-gold">Faith</span> Meets <br/>
+          <div className="rec-indicator hero-reveal">
+            <span className="rec-dot" aria-hidden="true"></span> REC
+          </div>
+          <h1 className="hero-reveal">
+            Where <span className="text-gradient-gold">Faith</span> Meets <br />
             <span className="text-gradient-gold">Creativity</span>
           </h1>
-          <p className="animate-fade-in stagger-2">
+          <p className="hero-reveal">
             Creating powerful Christian media that inspires hearts and transforms lives. Top-tier production from Thoothukudi.
           </p>
-          <div className="hero-buttons animate-fade-in stagger-3">
+          <div className="hero-buttons hero-reveal">
             <a href="#projects" className="btn btn-primary">
-              <span className="eq-bars">
+              <span className="eq-bars" aria-hidden="true">
                 <span></span><span></span><span></span><span></span>
               </span>
               Listen Now
@@ -34,12 +58,30 @@ const Hero = () => {
             <a href="#services" className="btn btn-outline">Our Services</a>
           </div>
         </div>
-      </div>
 
-      <a href="#services" className="scroll-indicator">
-        <span></span>
-        <span></span>
-      </a>
+        <aside className="hero-reel-card hero-reveal" aria-label="Featured studio release">
+          <a href={featured.link} target="_blank" rel="noopener noreferrer" className="hero-reel-link">
+            <div className="hero-reel-thumb">
+              <img
+                src={`https://img.youtube.com/vi/${featured.videoId}/maxresdefault.jpg`}
+                alt={`${featured.title} - ${featured.type}`}
+                width="1280"
+                height="720"
+                decoding="async"
+              />
+              <span className="hero-reel-play" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v14l11-7-11-7Z" />
+                </svg>
+              </span>
+            </div>
+            <div className="hero-reel-meta">
+              <span className="hero-reel-kicker">{featured.type}</span>
+              <strong>{featured.title}</strong>
+            </div>
+          </a>
+        </aside>
+      </div>
     </section>
   );
 };

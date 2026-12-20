@@ -78,6 +78,9 @@
   gap: 6px;
   cursor: pointer;
   z-index: 1001;
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
 }
 
 .nav-toggle span {
@@ -97,17 +100,19 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 250px;
+    visibility: hidden;
+    width: 260px;
     height: 100vh;
     background: var(--bg-secondary);
     flex-direction: column;
     justify-content: center;
-    transition: right 0.4s ease;
+    transition: right 0.35s ease, visibility 0.35s ease;
     border-left: 1px solid var(--glass-border);
-    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.6);
   }
 
   .nav-menu.active {
     right: 0;
+    visibility: visible;
   }
 }
